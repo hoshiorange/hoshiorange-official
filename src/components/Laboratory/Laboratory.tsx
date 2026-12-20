@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { SectionHeading } from '@/components/Section/SectionHeading';
 import { labs, isInternalUrl, type LabItem } from '@/data/labs';
+import { LabThumb } from './LabThumb';
 import styles from './Laboratory.module.css';
 
 // 制作物（サービス・サイト・ゲーム・コミュニティ等）を紹介するセクション。
@@ -61,23 +61,13 @@ function PlaceholderCard() {
 function Card({ item }: { item: LabItem }) {
   const isComing = item.comingSoon || !item.url;
   const className = `${styles.card} ${isComing ? styles.coming : ''} ${
-    item.image ? styles.hasImage : ''
+    item.images?.length ? styles.hasImage : ''
   } ${styles[`category_${item.category}`] ?? ''}`;
 
   const content = (
     <>
       <span className={styles.glow} aria-hidden="true" />
-      {item.image && (
-        <div className={styles.thumb}>
-          <Image
-            src={item.image}
-            alt={item.imageAlt ?? ''}
-            fill
-            sizes="(max-width: 640px) 100vw, 360px"
-            className={styles.thumbImg}
-          />
-        </div>
-      )}
+      {item.images && item.images.length > 0 && <LabThumb images={item.images} />}
       <div className={styles.cardHeader}>
         <span className={styles.iconWrap} aria-hidden="true">
           <FlaskIcon />

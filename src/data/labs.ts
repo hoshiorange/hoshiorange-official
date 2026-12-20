@@ -14,6 +14,12 @@ export function isInternalUrl(url?: string): boolean {
   return typeof url === 'string' && url.startsWith('/');
 }
 
+export interface LabImage {
+  src: string;
+  /** 代替テキスト */
+  alt: string;
+}
+
 export interface LabItem {
   id: string;
   /** 制作物名 */
@@ -24,10 +30,11 @@ export interface LabItem {
   url?: string;
   /** 種別（カードの差し色に使用） */
   category: LabCategory;
-  /** カード上部に出すサムネイル（public 配下のパス。16:9 前後推奨）。未設定なら画像なしカード */
-  image?: string;
-  /** サムネイルの代替テキスト */
-  imageAlt?: string;
+  /**
+   * カード上部に出すサムネイル（public 配下のパス。16:9 前後推奨）。未設定・空なら画像なしカード。
+   * 2 枚以上なら数秒ごとにクロスフェードで切り替える（reduced-motion 時は 1 枚目のみ表示）。
+   */
+  images?: LabImage[];
   /** 任意のタグ（使用技術・ジャンル等）。カード下部に並べる */
   tags?: string[];
   /** 明示的に Coming Soon にしたい場合 true */
@@ -52,8 +59,13 @@ export const labs: LabItem[] = [
     title: 'すぽぽぽーん',
     description: 'カエルの子になってインクで陣地を塗り合う、4対4の3Dオンライン対戦ゲーム。PCブラウザですぐ遊べます。',
     url: 'https://spopo-poon.com',
-    image: '/lab/spopopon.webp',
-    imageAlt: 'すぽぽぽーんのタイトル画面。雪のステージをオレンジと青のチームが塗り合っている',
+    images: [
+      { src: '/lab/spopopon-title.webp', alt: 'すぽぽぽーんのタイトル画面。雪のステージをオレンジと青のチームが塗り合っている' },
+      { src: '/lab/spopopon-battle-front.webp', alt: 'ピンクのインクとしぶきの中でこちらを向く水色のカエル' },
+      { src: '/lab/spopopon-start.webp', alt: '試合開始直後、公園のステージに立つピンクのカエルの後ろ姿' },
+      { src: '/lab/spopopon-battle-shots.webp', alt: 'ピンクのインク弾が飛び交う中を進む水色のカエル' },
+      { src: '/lab/spopopon-battle-rain.webp', alt: '泡のようなインク弾が降る中を進むピンクのカエル' },
+    ],
     category: 'game',
     tags: ['Game', 'オンライン対戦', 'β版'],
   },
