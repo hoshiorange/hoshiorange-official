@@ -51,4 +51,12 @@ export const labs: LabItem[] = [
     category: 'game',
     tags: ['Game'],
   },
+  {
+    id: 'spopopon',
+    title: 'すぽぽぽーん',
+    description: 'カエルの子になってインクで陣地を塗り合う、4対4の3Dオンライン対戦ゲーム。PCブラウザですぐ遊べます。',
+    url: 'https://spopo-poon.com',
+    category: 'game',
+    tags: ['Game', 'オンライン対戦', 'β版'],
+  },
 ];
