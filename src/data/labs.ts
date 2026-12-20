@@ -32,7 +32,7 @@ export interface LabItem {
   category: LabCategory;
   /**
    * カード上部に出すサムネイル（public 配下のパス。16:9 前後推奨）。未設定・空なら画像なしカード。
-   * 2 枚以上なら数秒ごとにクロスフェードで切り替える（reduced-motion 時は 1 枚目のみ表示）。
+   * 2 枚以上ならドット付きスライダーで切り替える（自動送り 4 秒。reduced-motion 時は自動送り・アニメ無し）。
    */
   images?: LabImage[];
   /** 任意のタグ（使用技術・ジャンル等）。カード下部に並べる */
