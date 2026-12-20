@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { SectionHeading } from '@/components/Section/SectionHeading';
 import { labs, isInternalUrl, type LabItem } from '@/data/labs';
@@ -60,12 +61,23 @@ function PlaceholderCard() {
 function Card({ item }: { item: LabItem }) {
   const isComing = item.comingSoon || !item.url;
   const className = `${styles.card} ${isComing ? styles.coming : ''} ${
-    styles[`category_${item.category}`] ?? ''
-  }`;
+    item.image ? styles.hasImage : ''
+  } ${styles[`category_${item.category}`] ?? ''}`;
 
   const content = (
     <>
       <span className={styles.glow} aria-hidden="true" />
+      {item.image && (
+        <div className={styles.thumb}>
+          <Image
+            src={item.image}
+            alt={item.imageAlt ?? ''}
+            fill
+            sizes="(max-width: 640px) 100vw, 360px"
+            className={styles.thumbImg}
+          />
+        </div>
+      )}
       <div className={styles.cardHeader}>
         <span className={styles.iconWrap} aria-hidden="true">
           <FlaskIcon />

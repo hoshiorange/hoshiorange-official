@@ -24,6 +24,10 @@ export interface LabItem {
   url?: string;
   /** 種別（カードの差し色に使用） */
   category: LabCategory;
+  /** カード上部に出すサムネイル（public 配下のパス。16:9 前後推奨）。未設定なら画像なしカード */
+  image?: string;
+  /** サムネイルの代替テキスト */
+  imageAlt?: string;
   /** 任意のタグ（使用技術・ジャンル等）。カード下部に並べる */
   tags?: string[];
   /** 明示的に Coming Soon にしたい場合 true */
@@ -44,19 +48,21 @@ export interface LabItem {
  */
 export const labs: LabItem[] = [
   {
+    id: 'spopopon',
+    title: 'すぽぽぽーん',
+    description: 'カエルの子になってインクで陣地を塗り合う、4対4の3Dオンライン対戦ゲーム。PCブラウザですぐ遊べます。',
+    url: 'https://spopo-poon.com',
+    image: '/lab/spopopon.webp',
+    imageAlt: 'すぽぽぽーんのタイトル画面。雪のステージをオレンジと青のチームが塗り合っている',
+    category: 'game',
+    tags: ['Game', 'オンライン対戦', 'β版'],
+  },
+  {
     id: 'koori-no-nukemichi',
     title: 'こおりのぬけみち',
     description: '氷の世界を進むミニゲーム。',
     url: '/lab/koori-no-nukemichi',
     category: 'game',
     tags: ['Game'],
-  },
-  {
-    id: 'spopopon',
-    title: 'すぽぽぽーん',
-    description: 'カエルの子になってインクで陣地を塗り合う、4対4の3Dオンライン対戦ゲーム。PCブラウザですぐ遊べます。',
-    url: 'https://spopo-poon.com',
-    category: 'game',
-    tags: ['Game', 'オンライン対戦', 'β版'],
   },
 ];
