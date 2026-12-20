@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { SectionHeading } from '@/components/Section/SectionHeading';
 import { labs, isInternalUrl, type LabItem } from '@/data/labs';
@@ -60,14 +61,13 @@ function PlaceholderCard() {
 
 function Card({ item }: { item: LabItem }) {
   const isComing = item.comingSoon || !item.url;
+  const isExternal = !isComing && !isInternalUrl(item.url);
   const className = `${styles.card} ${isComing ? styles.coming : ''} ${
     item.images?.length ? styles.hasImage : ''
   } ${styles[`category_${item.category}`] ?? ''}`;
 
-  const content = (
+  const body = (
     <>
-      <span className={styles.glow} aria-hidden="true" />
-      {item.images && item.images.length > 0 && <LabThumb images={item.images} />}
       <div className={styles.cardHeader}>
         <span className={styles.iconWrap} aria-hidden="true">
           <FlaskIcon />
@@ -105,28 +105,39 @@ function Card({ item }: { item: LabItem }) {
     </>
   );
 
+  // カード全体を 1 つのリンクにすると、画像スライダーのボタンを内側に置けない（入れ子の操作要素になる）。
+  // そこで本文側のリンクを ::after でカード全面に広げ（stretched link）、スライダーはその上に重ねる。
+  let link: ReactNode;
   if (isComing) {
-    return (
-      <div className={className} aria-disabled="true">
-        {content}
-      </div>
+    link = <div className={styles.cardBody}>{body}</div>;
+  } else if (isExternal) {
+    link = (
+      <a className={`${styles.cardBody} ${styles.cardLink}`} href={item.url} target="_blank" rel="noopener noreferrer">
+        {body}
+      </a>
     );
-  }
-
-  // サイト内ページ（`/lab/...` 等）は next/link で同一タブ遷移。
-  if (isInternalUrl(item.url)) {
-    return (
-      <Link className={className} href={item.url as string}>
-        {content}
+  } else {
+    // サイト内ページ（`/lab/...` 等）は next/link で同一タブ遷移。
+    link = (
+      <Link className={`${styles.cardBody} ${styles.cardLink}`} href={item.url as string}>
+        {body}
       </Link>
     );
   }
 
-  // 外部 URL は従来どおり別タブで開く。
   return (
-    <a className={className} href={item.url} target="_blank" rel="noopener noreferrer">
-      {content}
-    </a>
+    <div className={className} aria-disabled={isComing ? 'true' : undefined}>
+      <span className={styles.glow} aria-hidden="true" />
+      {item.images && item.images.length > 0 && (
+        <LabThumb
+          images={item.images}
+          title={item.title}
+          href={isComing ? undefined : item.url}
+          external={isExternal}
+        />
+      )}
+      {link}
+    </div>
   );
 }
 
